@@ -1,0 +1,6 @@
+"use server";
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { createClient } from "@/lib/supabase/server";
+function slugify(s:string){return s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70)||"story";}
+export async function savePost(form:FormData){const supabase=await createClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");const id=String(form.get("id")||"");const title=String(form.get("title")||"").trim();const excerpt=String(form.get("excerpt")||"").trim();const content=String(form.get("content")||"").trim();const published=String(form.get("intent"))==="publish";if(!title||!content)redirect("/dashboard/write");if(id){const {error}=await supabase.from("posts").update({title,excerpt,content,published,updated_at:new Date().toISOString()}).eq("id",id).eq("author_id",user.id);if(error)throw new Error(error.message);}else{const slug=`${slugify(title)}-${crypto.randomUUID().slice(0,8)}`;const {error}=await supabase.from("posts").insert({author_id:user.id,title,slug,excerpt,content,published});if(error)throw new Error(error.message);}revalidatePath("/");revalidatePath("/dashboard");redirect("/dashboard");}
