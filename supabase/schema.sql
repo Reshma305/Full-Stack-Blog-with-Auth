@@ -17,7 +17,7 @@ for each row execute procedure public.handle_new_user();
 
 create table if not exists public.posts (
  id uuid primary key default gen_random_uuid(),
- author_id uuid not null references auth.users(id) on delete cascade,
+ author_id uuid not null references public.profiles(id) on delete cascade,
  title text not null check(char_length(title) between 1 and 120),
  slug text not null unique,
  excerpt text,
