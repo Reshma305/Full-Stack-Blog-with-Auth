@@ -1,5 +1,5 @@
 # Full-Stack Blog with Auth
-
+Intern id : CIS873
 A modern full-stack blogging application built with Next.js, TypeScript, Tailwind CSS, and Supabase authentication/database.
 
 ## Features
