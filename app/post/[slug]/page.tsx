@@ -1,0 +1,4 @@
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
+export default async function Post({params}:{params:Promise<{slug:string}>}) { const {slug}=await params; const supabase=await createClient(); const {data:post}=await supabase.from("posts").select("*,profiles(full_name)").eq("slug",slug).eq("published",true).single(); if(!post) notFound(); return <article className="story"><Link href="/" className="back-link">← All stories</Link><p className="eyebrow">A STORY FROM INKWELL</p><h1>{post.title}</h1>{post.excerpt&&<p className="story-excerpt">{post.excerpt}</p>}<div className="story-meta">By {(post.profiles as any)?.full_name||"InkWell writer"} · {new Date(post.created_at).toLocaleDateString("en",{month:"long",day:"numeric",year:"numeric"})}</div><div className="story-body">{post.content.split("\n").map((line:string,i:number)=>line?<p key={i}>{line}</p>:<br key={i}/>)}</div></article>; }
