@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { signIn } from "@/app/actions/auth";
+export default function Login() { return <section className="auth-wrap"><div className="auth-card"><p className="eyebrow">WELCOME BACK</p><h1>Good to see<br/><em>you again.</em></h1><p className="muted">Sign in to continue your writing journey.</p><form action={signIn} className="form"><label>Email address<input name="email" type="email" placeholder="you@example.com" required /></label><label>Password<input name="password" type="password" placeholder="Your password" required /></label><button className="button full">Sign in <span>↗</span></button></form><p className="auth-switch">New to InkWell? <Link href="/signup">Create an account</Link></p></div></section>; }
